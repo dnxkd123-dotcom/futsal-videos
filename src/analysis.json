@@ -3410,5 +3410,58 @@
       "checked": 6,
       "added": 0
     }
+  },
+  "c1T-XzR9358": {
+    "highlights": [
+      {
+        "t": 14,
+        "label": "골키퍼 선방",
+        "type": "save"
+      },
+      {
+        "t": 104,
+        "label": "중거리 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 162,
+        "label": "득점 성공",
+        "type": "goal"
+      },
+      {
+        "t": 306,
+        "label": "가까운 골대 오른발 골",
+        "type": "goal"
+      },
+      {
+        "t": 399,
+        "type": "goal",
+        "label": "가까운 골대 슈팅 골"
+      },
+      {
+        "t": 535,
+        "label": "골문 앞 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 562,
+        "label": "골키퍼 선방",
+        "type": "save"
+      },
+      {
+        "t": 646,
+        "label": "골키퍼 선방",
+        "type": "save"
+      }
+    ],
+    "model": "gemini-3.6-flash",
+    "analyzedAt": "2026-12-11",
+    "goalHunt": {
+      "model": "gemini-3.6-flash",
+      "at": "2026-12-11",
+      "cues": 5,
+      "checked": 4,
+      "added": 2
+    }
   }
 }
