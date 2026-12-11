@@ -1,0 +1,123 @@
+/*
+ * 크리스마스 테마 — <html class="xmas"> 일 때만 (src/season.js 가 12월에 켠다).
+ * 크리스마스 밤: 틀은 거의 검은 상록수색, 판은 그보다 한 단계 밝은 밤색. 야간 경기 썸네일이 더 산다.
+ * 포인트 색은 청록 대신 따뜻한 금색(골 · 지금 보는 것) — 빨강은 전구와 산타 모자에만.
+ * 판 위쪽 전구 줄은 꺼진 채 시작해서, 내리는 만큼 하나씩 켜지고 다 켜지면 반짝인다 (Christmas.jsx).
+ */
+.xmas {
+  color-scheme: dark;
+  --frame: #0a120f;
+  --surface: #111b17;
+  --raised: #1a2621;
+  --active: #24332c;
+  --border: #1e2a25;
+  --rule: #1a2520;
+  --control: #34443c;
+  --text: #eef1ec;
+  --muted: #95a39b;
+  --accent: #f0c46b;
+  --accent-soft: rgb(240 196 107 / 0.12);
+  --negative: #ff7b7b;
+  --primary: #eef1ec;
+  --on-accent: #1d1608;
+  --wire: #44544b;
+}
+.xmas body { background: radial-gradient(120% 60% at 0% 0%, #13241c 0%, transparent 60%) fixed, var(--frame); }
+.xmas ::selection { background: rgb(240 196 107 / 0.3); }
+.xmas * { scrollbar-color: rgb(255 255 255 / 0.18) transparent; }
+
+/* 틀 */
+.xmas .side { overflow: hidden; background: transparent; }
+.xmas .side__brand, .xmas .side__nav { position: relative; z-index: 1; }
+.xmas .side__item { color: rgb(255 255 255 / 0.75); }
+.xmas .side__item:hover { background: rgb(255 255 255 / 0.06); }
+.xmas .side__item--on, .xmas .side__item--on:hover { background: rgb(255 255 255 / 0.1); color: #fff; }
+.xmas .side__item--on .side__count { color: var(--accent); }
+.xmas .main { position: relative; border-color: var(--border); }
+
+/* 판 — 날짜 숫자는 따뜻한 흰색, 금색 글자 위엔 어두운 글자 */
+.xmas .day__date { color: #f6efe0; }
+.xmas .seg__item[aria-pressed='true'] { background: var(--active); }
+.xmas .card__t:hover, .xmas .card__t:focus-visible, .xmas .cm__time:hover { color: var(--on-accent); }
+.xmas .btn--primary { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+.xmas .btn--primary:hover:not(:disabled) { background: #f6d28a; }
+.xmas .btn:disabled { color: #66736c; }
+.xmas .modal__close:hover { background: var(--accent); color: var(--on-accent); }
+.xmas .cm__count { color: var(--text); }
+.xmas .cm__nick::placeholder, .xmas .cm__text::placeholder { color: #75837b; }
+.xmas .modal { background: rgb(0 0 0 / 0.7); }
+
+/* 로고에 산타 모자, 이름 아래 금색 인사 */
+.brand-logo { position: relative; flex: none; display: inline-flex; }
+.santa-hat { position: absolute; left: 7px; top: -11px; transform: rotate(14deg); filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.35)); }
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-greet { font-family: var(--num); font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+
+/* 전구 줄 — 늘어진 전선은 배경 무늬, 전구는 64px마다 하나 */
+.lights {
+  position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: 30px;
+  display: flex; overflow: hidden; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='20'%3E%3Cpath d='M0 3Q32 17 64 3' fill='none' stroke='%2344544b' stroke-width='1.4'/%3E%3C/svg%3E") repeat-x 0 0 / 64px 20px,
+    linear-gradient(var(--surface) 40%, transparent); /* 아래로 지나가는 영상이 전선 밑으로 스며들게 */
+}
+.lights i { position: relative; flex: none; width: 64px; height: 30px; color: #ff5a5f; }
+.lights i:nth-child(4n + 2) { color: #ffc94d; }
+.lights i:nth-child(4n + 3) { color: #45d483; }
+.lights i:nth-child(4n + 4) { color: #6cb6ff; }
+.lights i::before { content: ''; position: absolute; left: 50%; top: 8px; width: 5px; height: 5px; translate: -50% 0; border-radius: 1px; background: var(--wire); }
+/* 꺼진 전구 — 어두운 유리알 */
+.lights i::after {
+  content: ''; position: absolute; left: 50%; top: 12px; width: 9px; height: 13px; translate: -50% 0;
+  border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
+  background: #303c36; box-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.1);
+  transition: background 0.25s, box-shadow 0.35s;
+}
+/* 켜진 전구 — 깜빡하며 켜지고 빛이 번진다 */
+.lights i.on::after { background: currentColor; box-shadow: 0 3px 14px 3px currentColor; animation: flick-on 0.5s ease-out; }
+.lights--full i.on::after { animation: twinkle 2.8s ease-in-out infinite; }
+.lights--full i:nth-child(3n)::after { animation-delay: -1.4s; }
+.lights--full i:nth-child(3n + 1)::after { animation-delay: -0.5s; }
+.lights--full i:nth-child(5n)::after { animation-delay: -2.1s; animation-duration: 3.4s; }
+@keyframes flick-on {
+  0% { opacity: 0.2; }
+  30% { opacity: 1; }
+  45% { opacity: 0.45; }
+  100% { opacity: 1; }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 1; box-shadow: 0 3px 14px 3px currentColor; }
+  50% { opacity: 0.6; box-shadow: 0 2px 5px 0 currentColor; }
+}
+/* 켜진 만큼 판 위쪽이 은은하게 밝아진다 (opacity 는 Christmas.jsx 가 켜진 비율로) */
+.lights-glow {
+  position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 180px; pointer-events: none;
+  background: radial-gradient(70% 100% at 50% 0%, rgb(255 196 110 / 0.1), transparent 70%);
+  transition: opacity 0.4s;
+}
+.xmas .content { padding-top: calc(var(--pad) + 20px); }
+
+/* 눈 — 틀(사이드바) 안에서만. 세로로 긴 투명 막대를 자기 키만큼 내려서 틀 높이 그대로 떨어진다 */
+.snow { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.snow i { position: absolute; top: -8px; left: var(--x); width: var(--s); height: 100%; animation: fall var(--d) linear var(--delay) infinite; }
+.snow i::after { content: ''; display: block; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: var(--o); animation: sway 3.2s ease-in-out var(--delay) infinite alternate; }
+@keyframes fall { to { transform: translateY(100%); } }
+@keyframes sway { from { transform: translateX(-7px); } to { transform: translateX(7px); } }
+@media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+
+@media (min-width: 1025px) {
+  .xmas .side { position: relative; }
+}
+/* 폰 · 태블릿 — 틀은 맨 위 띠만 남으니 눈은 더 빨리 지나가게 */
+@media (max-width: 1024px) {
+  .xmas .side { background: var(--frame); border-bottom: 1px solid var(--border); }
+  .xmas .main { border: 0; }
+  .snow i { animation-duration: calc(var(--d) * 0.3); }
+  /* 폰은 창 전체가 스크롤되니, 전구 줄은 맨 위 띠 바로 아래에 고정해 둬야 켜지는 게 보인다 */
+  .lights, .lights-glow { position: fixed; top: 49px; }
+}
+@media (max-width: 860px) {
+  .xmas .modal__close { background: rgb(17 27 23 / 0.92); }
+}
+@media (max-width: 640px) {
+  .xmas .content { padding-top: 36px; }
+}

@@ -7,6 +7,8 @@ import { getCommentCount } from './firebase.js';
 import Icon from './icons.jsx';
 import { formatDate, formatMonth, groupByDate, groupByMonth } from './dates.js';
 import { useInfiniteLimit, useMediaQuery } from './hooks.js';
+import { isXmas } from './season.js';
+import { Lights, SantaHat, Snow } from './Christmas.jsx';
 
 const groups = groupByDate(videos);
 const months = groupByMonth(groups);
@@ -15,13 +17,13 @@ const months = groupByMonth(groups);
 const MOBILE_QUERY = '(max-width: 760px)';
 const PAGE_SIZE = 6;
 
-/** 앞에서부터 limit 개까지만 남기고 날짜 묶음은 그대로 유지 */
+/** 앞에서부터 limit 개까지만 남기고 날짜 묶음은 그대로 유지 (날짜 제목의 개수는 allItems 로 그날 전체를 센다) */
 function takeFirst(list, limit) {
   let left = limit;
   const result = [];
   for (const group of list) {
     if (left <= 0) break;
-    result.push({ ...group, items: group.items.slice(0, left) });
+    result.push({ ...group, items: group.items.slice(0, left), allItems: group.items });
     left -= group.items.length;
   }
   return result;
@@ -132,9 +134,16 @@ export default function App() {
   return (
     <div className="app">
       <aside className="side">
+        {isXmas && <Snow />}
         <div className="side__brand">
-          <img className="side__logo" src="./favicon.png" alt="" width="24" height="24" />
-          <strong>우탕 풋살 영상</strong>
+          <span className="brand-logo">
+            <img className="side__logo" src="./favicon.png" alt="" width="24" height="24" />
+            {isXmas && <SantaHat />}
+          </span>
+          <span className="brand-text">
+            <strong>우탕 풋살 영상</strong>
+            {isXmas && <span className="brand-greet">Merry Christmas</span>}
+          </span>
         </div>
 
         <nav className="side__nav" aria-label="날짜 선택">
@@ -175,6 +184,7 @@ export default function App() {
       </aside>
 
       <div className="main">
+        {isXmas && <Lights watch={`${selected}|${sort}|${limit}`} />}
         <main className="content">
           <header className="head">
             <div>
@@ -226,7 +236,7 @@ export default function App() {
                       <span className="day__week">{when.weekdayLong}</span>
                     </h2>
                     <span>
-                      영상 {group.items.length}개 · 골 {countGoals(group.items)}개
+                      영상 {(group.allItems ?? group.items).length}개 · 골 {countGoals(group.allItems ?? group.items)}개
                     </span>
                   </div>
                 )}
