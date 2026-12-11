@@ -1,51 +1,57 @@
 /*
  * 크리스마스 테마 — <html class="xmas"> 일 때만 (src/season.js 가 12월에 켠다).
- * 크리스마스 밤: 틀은 거의 검은 상록수색, 판은 그보다 한 단계 밝은 밤색. 야간 경기 썸네일이 더 산다.
- * 포인트 색은 청록 대신 따뜻한 금색(골 · 지금 보는 것) — 빨강은 전구와 산타 모자에만.
- * 판 위쪽 전구 줄은 꺼진 채 시작해서, 내리는 만큼 하나씩 켜지고 다 켜지면 반짝인다 (Christmas.jsx).
+ * 눈 내리는 크리스마스 밤의 작은 마을: 화면 전체가 하나의 밤하늘이고, 판 대신 그 위에 영상이 바로 놓인다.
+ * 하늘엔 별과 흐린 달, 가끔 새까만 산타 썰매 실루엣이 지나가고,
+ * 아래엔 눈 쌓인 지붕과 불 켜진 창문, 굴뚝 연기, 반짝이는 광장 트리가 있는 마을.
+ * 포인트 색은 따뜻한 금색(골 · 지금 보는 것), 빨강은 로고의 산타 모자에만.
  */
 .xmas {
   color-scheme: dark;
-  --frame: #0a120f;
-  --surface: #111b17;
-  --raised: #1a2621;
-  --active: #24332c;
-  --border: #1e2a25;
-  --rule: #1a2520;
-  --control: #34443c;
-  --text: #eef1ec;
-  --muted: #95a39b;
+  --frame: #05070a;
+  --surface: #0d1116;
+  --raised: #161b22;
+  --active: #1f262f;
+  --border: #1a2028;
+  --rule: #151a21;
+  --control: #2c3540;
+  --text: #eef1f5;
+  --muted: #8d97a3;
   --accent: #f0c46b;
   --accent-soft: rgb(240 196 107 / 0.12);
   --negative: #ff7b7b;
-  --primary: #eef1ec;
+  --primary: #eef1f5;
   --on-accent: #1d1608;
-  --wire: #44544b;
 }
-.xmas body { background: radial-gradient(120% 60% at 0% 0%, #13241c 0%, transparent 60%) fixed, var(--frame); }
+.xmas body { background: var(--frame); }
 .xmas ::selection { background: rgb(240 196 107 / 0.3); }
-.xmas * { scrollbar-color: rgb(255 255 255 / 0.18) transparent; }
+.xmas * { scrollbar-color: rgb(255 255 255 / 0.16) transparent; }
+
+/* 배경 장면은 .app 안에서 맨 뒤(z-index -1)에 깔린다 */
+.xmas .app { position: relative; z-index: 0; }
+.xmas .side, .xmas .main { background: transparent; }
+.xmas .main { border-color: rgb(255 255 255 / 0.05); }
 
 /* 틀 */
-.xmas .side { overflow: hidden; background: transparent; }
-.xmas .side__brand, .xmas .side__nav { position: relative; z-index: 1; }
-.xmas .side__item { color: rgb(255 255 255 / 0.75); }
+.xmas .side__item { color: rgb(255 255 255 / 0.72); }
 .xmas .side__item:hover { background: rgb(255 255 255 / 0.06); }
-.xmas .side__item--on, .xmas .side__item--on:hover { background: rgb(255 255 255 / 0.1); color: #fff; }
+.xmas .side__item--on, .xmas .side__item--on:hover { background: rgb(255 255 255 / 0.09); color: #fff; }
 .xmas .side__item--on .side__count { color: var(--accent); }
-.xmas .main { position: relative; border-color: var(--border); }
 
-/* 판 — 날짜 숫자는 따뜻한 흰색, 금색 글자 위엔 어두운 글자 */
-.xmas .day__date { color: #f6efe0; }
+/* 영상 — 밤하늘 위에 바로. 금색 위엔 어두운 글자 */
+.xmas .day__date { color: #f4f1ea; }
+.xmas .seg { background: rgb(255 255 255 / 0.05); }
 .xmas .seg__item[aria-pressed='true'] { background: var(--active); }
-.xmas .card__t:hover, .xmas .card__t:focus-visible, .xmas .cm__time:hover { color: var(--on-accent); }
+.xmas .scope { background: var(--surface); }
+.xmas .card__t { background: rgb(255 255 255 / 0.07); }
+.xmas .card__t:hover, .xmas .card__t:focus-visible, .xmas .cm__time:hover { background: var(--accent); color: var(--on-accent); }
 .xmas .btn--primary { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
 .xmas .btn--primary:hover:not(:disabled) { background: #f6d28a; }
-.xmas .btn:disabled { color: #66736c; }
+.xmas .btn:disabled { color: #5f6a76; }
+.xmas .modal { background: rgb(0 0 0 / 0.75); }
+.xmas .modal__box { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06), 0 24px 60px rgb(0 0 0 / 0.6); }
 .xmas .modal__close:hover { background: var(--accent); color: var(--on-accent); }
 .xmas .cm__count { color: var(--text); }
-.xmas .cm__nick::placeholder, .xmas .cm__text::placeholder { color: #75837b; }
-.xmas .modal { background: rgb(0 0 0 / 0.7); }
+.xmas .cm__nick::placeholder, .xmas .cm__text::placeholder { color: #6f7a86; }
 
 /* 로고에 산타 모자, 이름 아래 금색 인사 */
 .brand-logo { position: relative; flex: none; display: inline-flex; }
@@ -53,71 +59,90 @@
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-greet { font-family: var(--num); font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
 
-/* 전구 줄 — 늘어진 전선은 배경 무늬, 전구는 64px마다 하나 */
-.lights {
-  position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: 30px;
-  display: flex; overflow: hidden; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='20'%3E%3Cpath d='M0 3Q32 17 64 3' fill='none' stroke='%2344544b' stroke-width='1.4'/%3E%3C/svg%3E") repeat-x 0 0 / 64px 20px,
-    linear-gradient(var(--surface) 40%, transparent); /* 아래로 지나가는 영상이 전선 밑으로 스며들게 */
+/* ── 밤 장면 ───────────────────────────────────────── */
+.scene {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  /* 달 둘레만 아주 살짝 남색이 돌고, 언덕 쪽으로 갈수록 눈빛이 비쳐 조금 밝아진다 */
+  background:
+    radial-gradient(42% 38% at 66% 6%, rgb(30 42 62 / 0.55), transparent 70%),
+    linear-gradient(180deg, #05070a 0%, #06080c 55%, #0d121a 100%);
 }
-.lights i { position: relative; flex: none; width: 64px; height: 30px; color: #ff5a5f; }
-.lights i:nth-child(4n + 2) { color: #ffc94d; }
-.lights i:nth-child(4n + 3) { color: #45d483; }
-.lights i:nth-child(4n + 4) { color: #6cb6ff; }
-.lights i::before { content: ''; position: absolute; left: 50%; top: 8px; width: 5px; height: 5px; translate: -50% 0; border-radius: 1px; background: var(--wire); }
-/* 꺼진 전구 — 어두운 유리알 */
-.lights i::after {
-  content: ''; position: absolute; left: 50%; top: 12px; width: 9px; height: 13px; translate: -50% 0;
-  border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
-  background: #303c36; box-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.1);
-  transition: background 0.25s, box-shadow 0.35s;
+.scene__moon {
+  position: absolute; top: 34px; right: 27%; width: 96px; height: 96px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #f4f0e3 0%, #dcd6c4 55%, #c9c2ad 100%);
+  opacity: 0.32;
+  box-shadow: 0 0 40px 10px rgb(244 240 227 / 0.08), 0 0 120px 40px rgb(244 240 227 / 0.04);
 }
-/* 켜진 전구 — 깜빡하며 켜지고 빛이 번진다 */
-.lights i.on::after { background: currentColor; box-shadow: 0 3px 14px 3px currentColor; animation: flick-on 0.5s ease-out; }
-.lights--full i.on::after { animation: twinkle 2.8s ease-in-out infinite; }
-.lights--full i:nth-child(3n)::after { animation-delay: -1.4s; }
-.lights--full i:nth-child(3n + 1)::after { animation-delay: -0.5s; }
-.lights--full i:nth-child(5n)::after { animation-delay: -2.1s; animation-duration: 3.4s; }
-@keyframes flick-on {
-  0% { opacity: 0.2; }
-  30% { opacity: 1; }
-  45% { opacity: 0.45; }
-  100% { opacity: 1; }
-}
-@keyframes twinkle {
-  0%, 100% { opacity: 1; box-shadow: 0 3px 14px 3px currentColor; }
-  50% { opacity: 0.6; box-shadow: 0 2px 5px 0 currentColor; }
-}
-/* 켜진 만큼 판 위쪽이 은은하게 밝아진다 (opacity 는 Christmas.jsx 가 켜진 비율로) */
-.lights-glow {
-  position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 180px; pointer-events: none;
-  background: radial-gradient(70% 100% at 50% 0%, rgb(255 196 110 / 0.1), transparent 70%);
-  transition: opacity 0.4s;
-}
-.xmas .content { padding-top: calc(var(--pad) + 20px); }
 
-/* 눈 — 틀(사이드바) 안에서만. 세로로 긴 투명 막대를 자기 키만큼 내려서 틀 높이 그대로 떨어진다 */
-.snow { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.snow i { position: absolute; top: -8px; left: var(--x); width: var(--s); height: 100%; animation: fall var(--d) linear var(--delay) infinite; }
-.snow i::after { content: ''; display: block; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: var(--o); animation: sway 3.2s ease-in-out var(--delay) infinite alternate; }
+/* 산타 썰매 — 왼쪽 밖에서 들어와 달 언저리를 지나 오른쪽으로 사라지고, 한참 쉬었다 다시 온다 */
+.scene__flight { position: absolute; top: 70px; left: 0; animation: fly 48s linear infinite; }
+.sleigh { display: block; fill: #010203; stroke: #010203; animation: bob 2.6s ease-in-out infinite alternate; }
+@keyframes fly {
+  0% { transform: translate(-260px, 64px); }
+  60% { transform: translate(calc(100vw + 40px), -24px); }
+  100% { transform: translate(calc(100vw + 40px), -24px); }
+}
+@keyframes bob { from { translate: 0 -4px; } to { translate: 0 4px; } }
+
+/* 내리는 눈 — 세로로 긴 투명 막대를 자기 키(화면 높이)만큼 내린다 */
+.scene__snow { position: absolute; inset: 0; }
+.scene__snow i { position: absolute; top: -8px; left: var(--x); width: var(--s); height: 100%; animation: fall var(--d) linear var(--delay) infinite; }
+.scene__snow i::after { content: ''; display: block; width: var(--s); height: var(--s); border-radius: 50%; background: #e9eef5; opacity: var(--o); animation: sway 3.4s ease-in-out var(--delay) infinite alternate; }
 @keyframes fall { to { transform: translateY(100%); } }
-@keyframes sway { from { transform: translateX(-7px); } to { transform: translateX(7px); } }
-@media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+@keyframes sway { from { transform: translateX(-8px); } to { transform: translateX(8px); } }
 
-@media (min-width: 1025px) {
-  .xmas .side { position: relative; }
+/* 별 — 하늘 위쪽 절반에 드문드문, 천천히 깜빡인다 */
+.scene__stars i { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); border-radius: 50%; background: #dfe6f0; opacity: 0.5; animation: star 4.5s ease-in-out var(--delay) infinite alternate; }
+@keyframes star { from { opacity: 0.15; } to { opacity: 0.7; } }
+
+/* 마을 — 밤이라 눈은 푸르스름한 회색, 창문과 트리만 따뜻하게 빛난다 */
+.scene__village { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 190px; }
+.v-hill { fill: #10161e; }
+.v-pine { fill: #06090c; }
+.v-dark { fill: #080b10; }
+.v-wall { fill: #131a23; }
+.v-roof { fill: #0b0f15; }
+.v-snow { fill: #a7b3c2; }
+.v-roof-snow { fill: none; stroke: #a7b3c2; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+.v-window rect { fill: #ffc96b; }
+.v-window path { stroke: rgb(70 42 8 / 0.55); stroke-width: 1.4; }
+.v-window { filter: drop-shadow(0 0 5px rgb(255 186 84 / 0.75)) drop-shadow(0 0 14px rgb(255 170 60 / 0.35)); }
+.v-smoke circle { fill: #8e9aa8; opacity: 0; animation: puff 4.8s ease-out infinite; }
+.v-smoke circle:nth-child(2) { animation-delay: -1.6s; }
+.v-smoke circle:nth-child(3) { animation-delay: -3.2s; }
+@keyframes puff {
+  0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
+  15% { opacity: 0.35; }
+  100% { transform: translate(-10px, -34px) scale(1.4); opacity: 0; }
 }
-/* 폰 · 태블릿 — 틀은 맨 위 띠만 남으니 눈은 더 빨리 지나가게 */
+.v-fir { fill: #0c241a; }
+.v-fir-snow { fill: none; stroke: #93a1b1; stroke-width: 3; stroke-linecap: round; }
+.v-bulb { animation: blink 2.2s ease-in-out infinite alternate; }
+.v-bulb--r { fill: #ff5a5f; filter: drop-shadow(0 0 3px #ff5a5f); }
+.v-bulb--y { fill: #ffd36b; filter: drop-shadow(0 0 3px #ffd36b); animation-delay: -0.7s; }
+.v-bulb--g { fill: #57e08f; filter: drop-shadow(0 0 3px #57e08f); animation-delay: -1.3s; }
+.v-bulb--b { fill: #7cc0ff; filter: drop-shadow(0 0 3px #7cc0ff); animation-delay: -1.8s; }
+@keyframes blink { from { opacity: 1; } to { opacity: 0.35; } }
+.v-star { fill: #ffd76e; filter: drop-shadow(0 0 6px rgb(255 205 100 / 0.9)); }
+.v-drift { fill: #161c24; }
+.v-rim { fill: none; stroke: #2f3945; stroke-width: 1.5; }
+/* 맨 아래 영상까지 내렸을 때 마을이 가려지지 않게 */
+.xmas .content { padding-bottom: 200px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene__snow, .scene__flight, .v-smoke { display: none; }
+}
+
+/* 폰 · 태블릿 — 맨 위 띠는 반투명 밤색, 달 · 썰매 · 언덕은 작게 */
 @media (max-width: 1024px) {
-  .xmas .side { background: var(--frame); border-bottom: 1px solid var(--border); }
+  .xmas .side { background: rgb(5 7 10 / 0.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgb(255 255 255 / 0.05); }
   .xmas .main { border: 0; }
-  .snow i { animation-duration: calc(var(--d) * 0.3); }
-  /* 폰은 창 전체가 스크롤되니, 전구 줄은 맨 위 띠 바로 아래에 고정해 둬야 켜지는 게 보인다 */
-  .lights, .lights-glow { position: fixed; top: 49px; }
+  .scene__moon { top: 62px; right: 7%; width: 60px; height: 60px; }
+  .scene__flight { top: 72px; }
+  .sleigh { width: 170px; height: 34px; }
+  .scene__village { height: 100px; }
+  .xmas .content { padding-bottom: 110px; }
 }
 @media (max-width: 860px) {
-  .xmas .modal__close { background: rgb(17 27 23 / 0.92); }
-}
-@media (max-width: 640px) {
-  .xmas .content { padding-top: 36px; }
+  .xmas .modal__close { background: rgb(13 17 22 / 0.92); }
 }

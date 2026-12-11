@@ -8,7 +8,7 @@ import Icon from './icons.jsx';
 import { formatDate, formatMonth, groupByDate, groupByMonth } from './dates.js';
 import { useInfiniteLimit, useMediaQuery } from './hooks.js';
 import { isXmas } from './season.js';
-import { Lights, SantaHat, Snow } from './Christmas.jsx';
+import { NightScene, SantaHat } from './Christmas.jsx';
 
 const groups = groupByDate(videos);
 const months = groupByMonth(groups);
@@ -133,8 +133,8 @@ export default function App() {
 
   return (
     <div className="app">
+      {isXmas && <NightScene />}
       <aside className="side">
-        {isXmas && <Snow />}
         <div className="side__brand">
           <span className="brand-logo">
             <img className="side__logo" src="./favicon.png" alt="" width="24" height="24" />
@@ -184,7 +184,6 @@ export default function App() {
       </aside>
 
       <div className="main">
-        {isXmas && <Lights watch={`${selected}|${sort}|${limit}`} />}
         <main className="content">
           <header className="head">
             <div>
