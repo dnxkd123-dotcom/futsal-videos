@@ -4009,6 +4009,13 @@
       }
     ],
     "model": "gemini-3.8-flash",
-    "analyzedAt": "2026-12-18"
+    "analyzedAt": "2026-12-18",
+    "goalHunt": {
+      "model": "gemini-3.8-flash",
+      "at": "2026-12-18",
+      "cues": 7,
+      "checked": 2,
+      "added": 0
+    }
   }
 }
