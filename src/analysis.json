@@ -3911,8 +3911,8 @@
       },
       {
         "t": 532,
-        "label": "골문 앞 찬스 슈팅",
-        "type": "shot"
+        "label": "가까운 쪽 골대 왼발 골",
+        "type": "goal"
       },
       {
         "t": 559,
@@ -3941,7 +3941,14 @@
       }
     ],
     "model": "gemini-3.8-flash",
-    "analyzedAt": "2026-12-18"
+    "analyzedAt": "2026-12-18",
+    "goalHunt": {
+      "model": "gemini-3.8-flash",
+      "at": "2026-12-18",
+      "cues": 10,
+      "checked": 9,
+      "added": 1
+    }
   },
   "sgIqkFYfGlQ": {
     "highlights": [
