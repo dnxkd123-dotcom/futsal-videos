@@ -3863,8 +3863,8 @@
       },
       {
         "t": 705,
-        "label": "아쉬운 중거리 슈팅",
-        "type": "shot"
+        "label": "먼 쪽 골대 오른발 골",
+        "type": "goal"
       },
       {
         "t": 753,
@@ -3873,7 +3873,14 @@
       }
     ],
     "model": "gemini-3.8-flash",
-    "analyzedAt": "2026-12-18"
+    "analyzedAt": "2026-12-18",
+    "goalHunt": {
+      "model": "gemini-3.8-flash",
+      "at": "2026-12-18",
+      "cues": 5,
+      "checked": 4,
+      "added": 1
+    }
   },
   "Y_EQfgPRPEE": {
     "highlights": [
