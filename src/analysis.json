@@ -3463,5 +3463,538 @@
       "checked": 4,
       "added": 2
     }
+  },
+  "2o0Varhd0II": {
+    "highlights": [
+      {
+        "t": 26,
+        "label": "돌파 후 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 45,
+        "label": "볼 차단 후 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 82,
+        "label": "패스 연결 후 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 134,
+        "label": "돌파 후 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 175,
+        "label": "중거리 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 185,
+        "label": "원거리 슈팅 득점",
+        "type": "goal"
+      },
+      {
+        "t": 309,
+        "label": "기습적인 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 342,
+        "type": "goal",
+        "label": "먼 쪽 골대 슈팅 득점"
+      },
+      {
+        "t": 376,
+        "type": "goal",
+        "label": "가까운 쪽 골대 득점"
+      },
+      {
+        "t": 394,
+        "label": "먼쪽 골대 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 421,
+        "label": "골키퍼 선방",
+        "type": "save"
+      },
+      {
+        "t": 448,
+        "label": "측면 돌파 후 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 517,
+        "label": "먼 쪽 골대 슈팅 득점",
+        "type": "goal"
+      },
+      {
+        "t": 568,
+        "label": "골키퍼 선방",
+        "type": "save"
+      },
+      {
+        "t": 594,
+        "label": "중앙 침투 후 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 625,
+        "label": "먼쪽 골대 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 646,
+        "label": "골문 앞 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 687,
+        "label": "역습 후 슈팅",
+        "type": "shot"
+      }
+    ],
+    "model": "gemini-3.8-flash",
+    "analyzedAt": "2026-12-18",
+    "goalHunt": {
+      "model": "gemini-3.8-flash",
+      "at": "2026-12-18",
+      "cues": 7,
+      "checked": 6,
+      "added": 3
+    }
+  },
+  "oGjbi0tfW3g": {
+    "highlights": [
+      {
+        "t": 88,
+        "label": "중거리 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 157,
+        "label": "골키퍼 선방",
+        "type": "save"
+      },
+      {
+        "t": 185,
+        "label": "골키퍼 선방",
+        "type": "save"
+      },
+      {
+        "t": 236,
+        "label": "중거리 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 258,
+        "label": "골키퍼 발 선방",
+        "type": "save"
+      },
+      {
+        "t": 428,
+        "label": "구석으로 찌른 골",
+        "type": "goal"
+      },
+      {
+        "t": 479,
+        "label": "중거리 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 583,
+        "label": "역습 후 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 598,
+        "label": "터닝 슛 득점",
+        "type": "goal"
+      },
+      {
+        "t": 696,
+        "label": "골키퍼 선방",
+        "type": "save"
+      },
+      {
+        "t": 726,
+        "label": "문전 앞 슈팅",
+        "type": "shot"
+      }
+    ],
+    "model": "gemini-3.8-flash",
+    "analyzedAt": "2026-12-18",
+    "goalHunt": {
+      "model": "gemini-3.8-flash",
+      "at": "2026-12-18",
+      "cues": 4,
+      "checked": 1,
+      "added": 0
+    }
+  },
+  "p8aMaepBpIw": {
+    "highlights": [
+      {
+        "t": 74,
+        "label": "골키퍼 선방",
+        "type": "save"
+      },
+      {
+        "t": 249,
+        "label": "골문 앞 슈팅 빗나감",
+        "type": "shot"
+      },
+      {
+        "t": 292,
+        "label": "측면 돌파 후 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 383,
+        "label": "세컨볼 슈팅 득점",
+        "type": "goal"
+      },
+      {
+        "t": 469,
+        "label": "골키퍼 선방",
+        "type": "save"
+      },
+      {
+        "t": 493,
+        "label": "슈팅 후 선방",
+        "type": "save"
+      },
+      {
+        "t": 500,
+        "label": "구석으로 꽂힌 골",
+        "type": "goal"
+      },
+      {
+        "t": 532,
+        "label": "중거리 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 648,
+        "label": "골키퍼 결정적 선방",
+        "type": "save"
+      },
+      {
+        "t": 660,
+        "type": "goal",
+        "label": "먼 쪽 골대 중거리 골"
+      }
+    ],
+    "model": "gemini-3.8-flash",
+    "analyzedAt": "2026-12-18",
+    "goalHunt": {
+      "model": "gemini-3.8-flash",
+      "at": "2026-12-18",
+      "cues": 15,
+      "checked": 4,
+      "added": 1
+    }
+  },
+  "nQrPwNtISss": {
+    "highlights": [
+      {
+        "t": 141,
+        "type": "goal",
+        "label": "먼 쪽 골문 골"
+      },
+      {
+        "t": 286,
+        "label": "왼쪽 측면 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 308,
+        "label": "중거리 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 443,
+        "label": "기습 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 483,
+        "label": "문전 슈팅 수비 차단",
+        "type": "shot"
+      },
+      {
+        "t": 554,
+        "label": "가까운 쪽 오른발 골",
+        "type": "goal"
+      },
+      {
+        "t": 581,
+        "label": "골문 앞 슈팅 선방",
+        "type": "save"
+      },
+      {
+        "t": 589,
+        "label": "터닝 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 685,
+        "label": "골키퍼 선방",
+        "type": "save"
+      },
+      {
+        "t": 773,
+        "label": "문전 혼전 후 슈팅",
+        "type": "shot"
+      }
+    ],
+    "model": "gemini-3.8-flash",
+    "analyzedAt": "2026-12-18",
+    "goalHunt": {
+      "model": "gemini-3.8-flash",
+      "at": "2026-12-18",
+      "cues": 9,
+      "checked": 5,
+      "added": 2
+    }
+  },
+  "caCLKx0l4Sg": {
+    "highlights": [
+      {
+        "t": 146,
+        "label": "골문 앞 혼전 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 229,
+        "label": "돌파 후 날카로운 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 313,
+        "type": "goal",
+        "label": "가까운 쪽 골대 슈팅 득점"
+      },
+      {
+        "t": 380,
+        "label": "기습적인 중거리 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 404,
+        "label": "골문 앞 슈팅 육탄 방어",
+        "type": "save"
+      },
+      {
+        "t": 442,
+        "label": "역습 후 마무리 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 530,
+        "label": "드리블 돌파 후 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 696,
+        "label": "문전 혼전 상황 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 721,
+        "label": "측면 돌파 후 깔끔한 골",
+        "type": "goal"
+      },
+      {
+        "t": 780,
+        "label": "가까운 쪽 골대 슈팅 득점",
+        "type": "goal"
+      }
+    ],
+    "model": "gemini-3.8-flash",
+    "analyzedAt": "2026-12-18",
+    "goalHunt": {
+      "model": "gemini-3.8-flash",
+      "at": "2026-12-18",
+      "cues": 7,
+      "checked": 3,
+      "added": 2
+    }
+  },
+  "lkXGKeuTeic": {
+    "highlights": [
+      {
+        "t": 85,
+        "label": "골문 앞 슈팅 선방",
+        "type": "save"
+      },
+      {
+        "t": 201,
+        "label": "문전 슈팅 빗나감",
+        "type": "shot"
+      },
+      {
+        "t": 312,
+        "label": "기습적인 슈팅 선방",
+        "type": "save"
+      },
+      {
+        "t": 427,
+        "label": "역습 슈팅 선방",
+        "type": "save"
+      },
+      {
+        "t": 524,
+        "label": "기습 중거리 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 595,
+        "label": "환상적인 중거리 골",
+        "type": "goal"
+      },
+      {
+        "t": 674,
+        "label": "측면 돌파 후 슈팅 선방",
+        "type": "save"
+      },
+      {
+        "t": 705,
+        "label": "아쉬운 중거리 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 753,
+        "label": "골키퍼 정면 슈팅 선방",
+        "type": "save"
+      }
+    ],
+    "model": "gemini-3.8-flash",
+    "analyzedAt": "2026-12-18"
+  },
+  "Y_EQfgPRPEE": {
+    "highlights": [
+      {
+        "t": 155,
+        "label": "역습 후 오른발 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 248,
+        "label": "왼쪽 측면 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 305,
+        "label": "오른쪽 측면 돌파 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 341,
+        "label": "기습적인 중거리 슛",
+        "type": "shot"
+      },
+      {
+        "t": 390,
+        "label": "골키퍼 몸 날린 선방",
+        "type": "save"
+      },
+      {
+        "t": 532,
+        "label": "골문 앞 찬스 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 559,
+        "label": "측면 침투 후 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 651,
+        "label": "골문 앞 오른발 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 722,
+        "label": "휘슬 파울 선언",
+        "type": "foul"
+      },
+      {
+        "t": 736,
+        "label": "슈팅 몸으로 블록",
+        "type": "save"
+      },
+      {
+        "t": 746,
+        "label": "중거리 슈팅",
+        "type": "shot"
+      }
+    ],
+    "model": "gemini-3.8-flash",
+    "analyzedAt": "2026-12-18"
+  },
+  "sgIqkFYfGlQ": {
+    "highlights": [
+      {
+        "t": 61,
+        "label": "조끼팀 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 94,
+        "label": "조끼팀 중거리 슛",
+        "type": "shot"
+      },
+      {
+        "t": 240,
+        "label": "조끼팀 슈팅 선방",
+        "type": "save"
+      },
+      {
+        "t": 316,
+        "label": "조끼팀 위협적인 슈팅",
+        "type": "shot"
+      },
+      {
+        "t": 351,
+        "label": "조끼팀 연계 후 골",
+        "type": "goal"
+      },
+      {
+        "t": 472,
+        "label": "골키퍼 정면 선방",
+        "type": "save"
+      },
+      {
+        "t": 492,
+        "label": "조끼팀 슛 골키퍼 선방",
+        "type": "save"
+      },
+      {
+        "t": 584,
+        "label": "문전 슈팅 골키퍼 선방",
+        "type": "save"
+      },
+      {
+        "t": 652,
+        "label": "조끼팀 슈팅 선방",
+        "type": "save"
+      },
+      {
+        "t": 692,
+        "label": "조끼팀 돌파 후 슈팅 선방",
+        "type": "save"
+      },
+      {
+        "t": 713,
+        "label": "조끼팀 슈팅 빗나감",
+        "type": "shot"
+      }
+    ],
+    "model": "gemini-3.8-flash",
+    "analyzedAt": "2026-12-18"
   }
 }
